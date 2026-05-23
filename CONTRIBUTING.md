@@ -22,11 +22,13 @@ If you've found a way to make `generic_prompts_creator_for_AI_agents.md` produce
 
 ### 2. Adding Specialist Roles to the Examples
 Have you successfully generated a great prompt for a `DevOps-Agent`, a `DBA-Agent`, or a `Security-Auditor-Agent`? 
-* Add it to the `examples/generated_prompts/` directory.
+* Add it to the corresponding product's `prompts/` directory under `examples/` (e.g., `examples/fincore_financial_platform/prompts/`).
 * Ensure it follows the same rigorous structure (Mandatory Context, Responsibilities, Non-Negotiable Constraints) as the other examples.
 
-### 3. Improving Repository Templates
-If you have a better way to structure `VISION_MISSION.md` or `AGENTS.md` (e.g., adding templates for different tech stacks like Python/FastAPI or Go/gRPC), please submit them to `examples/repo_templates/`.
+### 3. Improving Repository Templates and Examples
+If you have a better way to structure `VISION_MISSION.md` or `AGENTS.md` (e.g., adding templates for different tech stacks like Python/FastAPI or Go/gRPC):
+* Submit improvements to the generic templates under `templates/`.
+* Alternatively, add a new example product directory under `examples/` (e.g., `examples/your_new_app/`) containing your `VISION_MISSION.md`, `AGENTS.md`, and the generated `prompts/` folder.
 
 ### 4. Fixing Typos and Documentation
 Documentation is a first-class citizen here. If you spot a typo in the `README.md` or `usage.md`, or if you can improve the explanations, your PR is welcome!

@@ -34,24 +34,65 @@ The meta-prompt instructs the AI to act as a **Principal AI Workflow Architect**
 - **Enforced Discipline:** Mandates test-driven execution, security checks, and strict adherence to your existing architecture.
 - **Documentation-Driven:** Ensures that master documents, feature trackers, and API contracts remain the single source of truth.
 
-## Quick Start: Generate Your Custom AI Prompt Suite
+## How It Works: The Bootstrapping Concept
 
-Follow these 3 simple steps to bootstrap your project's AI operating system:
+This framework is designed to help you generate a custom AI operating system (the `prompts/` folder) for **your own target project**. 
 
-1. **Copy the Meta-Prompt:** 
-   Open [`generic_prompts_creator_for_AI_agents.md`](generic_prompts_creator_for_AI_agents.md) and copy its entire content.
+To do this, you need to:
+1. **Bring the Meta-Prompt / Rules into your project workspace.**
+2. **Provide context about your project** (e.g., your tech stack, project goals) using files like `VISION_MISSION.md` or `AGENTS.md` in your project root (see templates in [`templates/`](templates/)).
+3. **Instruct the AI to generate the prompts** based on that context.
 
-2. **Provide Context in Your IDE:** 
-   Open your AI assistant chat (e.g., Cursor, JetBrains AI, GitHub Copilot) within your project's workspace. Ensure the AI has context of your repository. (Pro-tip: Create files like `VISION_MISSION.md` or `AGENTS.md` to feed it your architectural rules—see the `examples/repo_templates` directory).
+---
 
-3. **Run the Meta-Prompt:** 
-   Paste the copied meta-prompt into the AI chat and execute it. 
+## Quick Start: Set Up Your Own Project
+
+Follow these steps inside **your target project's repository** (the codebase where you want to use the prompts):
+
+### Option A: Automatic Rules for AI Editors (Cursor, Claude Code, Windsurf, Antigravity IDE, Copilot)
+
+If you are using a modern AI-native editor in **your project**, you can copy the pre-configured rules directories so the AI automatically detects the meta-prompt guidelines:
+
+1. **Copy the rules folder(s) to your project root:**
+   - For **Cursor**: Copy the [`.cursor/rules/`](.cursor/rules/) directory from this repository into your project root.
+   - For **Claude Code**: Copy the [`.claude/rules/`](.claude/rules/) directory from this repository into your project root.
+   - For **Windsurf (Cascade)**: Copy the [`.windsurf/rules/`](.windsurf/rules/) directory from this repository into your project root.
+   - For **GitHub Copilot**: Copy the [`.github/copilot-instructions.md`](.github/copilot-instructions.md) file from this repository into your project root.
+   - For **Antigravity IDE / Agentic Tools**: Ensure the Cursor or Claude rules directories from this repository are copied into your workspace root.
+
+2. **Add Your Project Context:**
+   Create a `VISION_MISSION.md` and/or `AGENTS.md` file in the root of **your project** (use templates from [`templates/`](templates/) for reference). This serves as the source of truth describing your stack, guidelines, and goals. You can also view concrete examples under [`examples/`](examples/).
+
+3. **Trigger the Generator:**
+   Open the AI chat / agent within **your project's workspace** and type:
+   > *"Analyze this repository and generate a custom AI prompt suite under prompts/ based on the meta-prompt guidelines."*
    
-   **The AI will analyze your project and generate a custom `prompts/` folder containing role-specific Markdown files tailored to your repository!**
+   *(The AI editor will automatically read the copied rules, inspect your repository files/structure, and output your tailored prompts directly into a new `prompts/` folder.)*
+
+---
+
+### Option B: Manual Copy-Paste (Any IDE / Web Chat)
+
+If your IDE does not support auto-loading project-level rule files, follow the manual workflow:
+
+1. **Add Your Project Context:**
+   In the root of **your project**, create a file like `VISION_MISSION.md` or `AGENTS.md` (see templates in [`templates/`](templates/)) detailing your tech stack and architectural rules. Refer to [`examples/`](examples/) for concrete examples.
+
+2. **Copy the Meta-Prompt:** 
+   Open [`generic_prompts_creator_for_AI_agents.md`](generic_prompts_creator_for_AI_agents.md) in **this** repository and copy its entire content.
+
+3. **Provide Context to the AI:**
+   Open your AI assistant chat (e.g. JetBrains AI, ChatGPT, Claude.ai web) within **your project's workspace**. Ensure the AI has context/indexing of your project files (including the newly created `VISION_MISSION.md` or `AGENTS.md`).
+
+4. **Run the Meta-Prompt:**
+   Paste the copied meta-prompt into the AI chat and execute it. 
+
+5. **Save the Output:**
+   The AI will generate your project-specific prompts. Copy those prompt files and save them inside a new `prompts/` folder in your project root (e.g., `prompts/00-Master-Architecture-Agent.md`, `prompts/01-PM-Agent-requirements-prompt.md`, etc.).
 
 ## Example Workflow (What You Get)
 
-Once you run the meta-prompt, the AI will generate a structured directory of prompts (see the [`examples/generated_prompts`](examples/generated_prompts/) folder for real enterprise-grade examples). 
+Once you run the meta-prompt, the AI will generate a structured directory of prompts (see the [`examples/fincore_financial_platform/prompts/`](examples/fincore_financial_platform/prompts/) or [`examples/python_fastapi_service/prompts/`](examples/python_fastapi_service/prompts/) folders for real enterprise-grade examples). 
 
 A typical generated workflow enforces a rigorous, multi-agent delivery pipeline:
 
@@ -76,11 +117,17 @@ The goal is to encode *your* project's exact truth into these files. If a rule i
 For a comprehensive understanding of how this framework works, why it's necessary for serious software delivery, and how to structure your project to get the best results, read the **[Comprehensive Usage Guide](generic_prompts_creator_for_AI_agents_usage.md)**.
 
 ## What's Included in This Repository
-- 📄 `generic_prompts_creator_for_AI_agents.md`: The core meta-prompt.
-- 📘 `generic_prompts_creator_for_AI_agents_usage.md`: The detailed usage guide and philosophy.
+- 📄 [`generic_prompts_creator_for_AI_agents.md`](generic_prompts_creator_for_AI_agents.md): The core meta-prompt.
+- 📘 [`generic_prompts_creator_for_AI_agents_usage.md`](generic_prompts_creator_for_AI_agents_usage.md): The detailed usage guide and philosophy.
+- 🤖 **Auto-Loading AI Rules**:
+  - [`.cursor/rules/`](.cursor/rules/): Pre-configured `.mdc` rules for Cursor.
+  - [`.claude/rules/`](.claude/rules/): Pre-configured rules for Claude Code.
+  - [`.windsurf/rules/`](.windsurf/rules/): Pre-configured rules for Windsurf.
+  - [`.github/copilot-instructions.md`](.github/copilot-instructions.md): System instructions for GitHub Copilot.
+- 📂 [`templates/`](templates/): Reusable generic templates for setting up your repository context (`VISION_MISSION.md` and `AGENTS.md`).
 - 📂 `examples/`: 
-  - `repo_templates/`: Examples of how to prime your repository (e.g., `VISION_MISSION.md`, `AGENTS.md`) before running the meta-prompt.
-  - `generated_prompts/`: A mock output folder showing what the meta-prompt actually generates for a strict, enterprise-grade project.
+  - [`fincore_financial_platform/`](examples/fincore_financial_platform/): Complete example of a Kotlin/Spring Boot project featuring `VISION_MISSION.md`, `AGENTS.md`, and its generated AI prompt suite.
+  - [`python_fastapi_service/`](examples/python_fastapi_service/): Complete example of a Python FastAPI project featuring `VISION_MISSION.md`, `AGENTS.md`, and its generated AI prompt suite.
 
 ## Contributing
 We welcome contributions! If you have ideas for improving the meta-prompt, adding support for new AI agents, or enhancing the documentation structure, please submit a pull request.
