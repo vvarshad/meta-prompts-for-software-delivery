@@ -1,0 +1,39 @@
+name: QA Agent Ingestion Audit Gate
+
+on:
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  qa-audit:
+    name: Run Independent QA Audit
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v4
+        with:
+          # Fetch all history so git diff can run against the target branch
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Fetch Target Branch for Diffing
+        run: |
+          git fetch origin ${{ github.base_ref }}:${{ github.base_ref }}
+
+      - name: Execute QA Audit Gate
+        env:
+          # The agent requires an API key. Add this to your repository secrets.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Or if you use OpenAI:
+          # OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python ci-integrations/qa_audit_gate.py \
+            --qa-prompt examples/fincore_financial_platform/prompts/04-QA-Agent-verification-prompt.md \
+            --vision-mission VISION_MISSION.md \
+            --agents-rules AGENTS.md \
+            --diff-target ${{ github.base_ref }}

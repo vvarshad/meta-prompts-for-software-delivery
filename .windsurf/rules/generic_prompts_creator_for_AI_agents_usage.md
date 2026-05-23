@@ -533,3 +533,22 @@ Its real value is that it helps an AI create:
 - a documentation architecture that prompts can actually operate against
 
 If the project changes materially, run the meta-prompt again against the updated repository context and ask the AI to review and evolve the existing prompt suite rather than recreating it blindly.
+
+## The Rule Enforcement Feedback Loop
+
+An AI agent's execution is only as reliable as the feedback loop that enforces its rules. When developers use an AI-assisted software delivery framework, they will occasionally run into cases where an AI agent makes a mistake, misses a constraint, or generates suboptimal code. Rather than manually fixing the error and moving on, the framework relies on a self-correcting prompt cycle:
+
+```mermaid
+flowchart LR
+    A[AI Agent Mistake / Defect] --> B[Identify Missing Constraint]
+    B --> C[Update AGENTS.md / VISION_MISSION.md]
+    C --> D[Run Meta-Prompt to Regenerate Prompts]
+    D --> E[Enforce Updated Rules in Next Runs]
+```
+
+### Steps of the Feedback Loop:
+1. **Capture Recurring Mistakes**: Note any code patterns, missing tests, or security lapses the AI agent repeatedly produces.
+2. **Update the Source of Truth (`AGENTS.md`)**: Translate the fix into a concrete rule and add it under the appropriate section of `AGENTS.md` (e.g., under Coding Rules, Security, or Testing).
+3. **Regenerate the Prompt Suite**: Run the generic prompts creator (meta-prompt) again, instructing the LLM to inspect the updated `AGENTS.md` and regenerate the prompt files.
+4. **Deploy Rules to IDE Editor Context**: Run `./init.sh` to sync the updated rules to your IDE configs (`.cursor/`, `.claude/`, `.windsurf/`, or `.github/copilot-instructions.md`) to guarantee that all downstream LLM agent executions immediately adhere to the newly established constraints.
+
