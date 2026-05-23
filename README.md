@@ -49,9 +49,29 @@ To do this, you need to:
 
 Follow these steps inside **your target project's repository** (the codebase where you want to use the prompts):
 
-### Option A: Automatic Rules for AI Editors (Cursor, Claude Code, Windsurf, Antigravity IDE, Copilot)
+### Option A: Automated Initialisation via `init.sh` (Recommended)
 
-If you are using a modern AI-native editor in **your project**, you can copy the pre-configured rules directories so the AI automatically detects the meta-prompt guidelines:
+You can use the interactive bootstrapping script to automatically configure editor rules and initialize template files in your target project.
+
+1. **Run the initializer script** from the root of this repository:
+   ```bash
+   ./init.sh
+   ```
+2. **Follow the interactive prompts** to:
+   - Specify your target project directory.
+   - Select your preferred IDE rules (Cursor, Claude Code, Windsurf, GitHub Copilot, or All).
+   - Copy the base `VISION_MISSION.md` and `AGENTS.md` context files.
+
+*Tip: For CI/CD automation or scripting, run non-interactively using CLI flags:*
+```bash
+./init.sh --target /path/to/project --ide all --templates --yes
+```
+
+---
+
+### Option B: Manual Rules Copy for AI Editors (Cursor, Claude Code, Windsurf, Copilot)
+
+If you are using a modern AI-native editor and prefer manual setup, you can copy the pre-configured rules directories directly:
 
 1. **Copy the rules folder(s) to your project root:**
    - For **Cursor**: Copy the [`.cursor/rules/`](.cursor/rules/) directory from this repository into your project root.
@@ -71,7 +91,7 @@ If you are using a modern AI-native editor in **your project**, you can copy the
 
 ---
 
-### Option B: Manual Copy-Paste (Any IDE / Web Chat)
+### Option C: Manual Copy-Paste (Any IDE / Web Chat)
 
 If your IDE does not support auto-loading project-level rule files, follow the manual workflow:
 
@@ -113,21 +133,53 @@ If your project has unique boundaries, do not hesitate to ask the meta-prompt (o
 
 The goal is to encode *your* project's exact truth into these files. If a rule is constantly broken by the AI, add that rule to the relevant agent prompt!
 
+## The Rule Enforcement Feedback Loop
+
+A crucial aspect of this framework is its self-correcting cycle. When AI agents make mistakes or miss project constraints:
+1. **Identify the Gap**: Pinpoint the constraint, rule, or test coverage requirement that the AI missed.
+2. **Update Context**: Translate this constraint into a clear instruction and add it to your project's custom `AGENTS.md` (e.g., under Coding Rules, Security, or Testing).
+3. **Regenerate Prompts**: Run the meta-prompt generator again to output updated prompts that inherit these rules.
+4. **Deploy Rules**: Execute `./init.sh` to sync the updated rules directly to your editor configuration (`.cursor/`, `.claude/`, `.windsurf/`, or `.github/copilot-instructions.md`).
+
+This establishes a robust, self-correcting loop that permanently protects your codebase from recurring AI engineering errors.
+
 ## Deep Dive & Usage Guide
 For a comprehensive understanding of how this framework works, why it's necessary for serious software delivery, and how to structure your project to get the best results, read the **[Comprehensive Usage Guide](generic_prompts_creator_for_AI_agents_usage.md)**.
 
 ## What's Included in This Repository
 - 📄 [`generic_prompts_creator_for_AI_agents.md`](generic_prompts_creator_for_AI_agents.md): The core meta-prompt.
 - 📘 [`generic_prompts_creator_for_AI_agents_usage.md`](generic_prompts_creator_for_AI_agents_usage.md): The detailed usage guide and philosophy.
+- ⚡ [`init.sh`](init.sh): Interactive bootstrapping CLI script to configure IDE rules and templates.
 - 🤖 **Auto-Loading AI Rules**:
   - [`.cursor/rules/`](.cursor/rules/): Pre-configured `.mdc` rules for Cursor.
   - [`.claude/rules/`](.claude/rules/): Pre-configured rules for Claude Code.
   - [`.windsurf/rules/`](.windsurf/rules/): Pre-configured rules for Windsurf.
   - [`.github/copilot-instructions.md`](.github/copilot-instructions.md): System instructions for GitHub Copilot.
-- 📂 [`templates/`](templates/): Reusable generic templates for setting up your repository context (`VISION_MISSION.md` and `AGENTS.md`).
+- 📂 [`templates/`](templates/):
+  - `VISION_MISSION.md` / `AGENTS.md`: Context templates for custom setup.
+  - [`stacks/`](templates/stacks/): Tech-stack specific templates (FastAPI, Node/TS, Go, Rust) for configuring `AGENTS.md`.
+- 📂 [`ci-integrations/`](ci-integrations/): Configuration and Python gate script to run QA audits in CI/CD pipelines (blocking failures at PR time).
+- 📂 [`orchestrations/`](orchestrations/): Programmatic agent pipeline (`sample_agent_pipeline.py`) to chain PM -> Architect -> Engineer -> QA prompts automatically.
 - 📂 `examples/`: 
   - [`fincore_financial_platform/`](examples/fincore_financial_platform/): Complete example of a Kotlin/Spring Boot project featuring `VISION_MISSION.md`, `AGENTS.md`, and its generated AI prompt suite.
   - [`python_fastapi_service/`](examples/python_fastapi_service/): Complete example of a Python FastAPI project featuring `VISION_MISSION.md`, `AGENTS.md`, and its generated AI prompt suite.
+
+## Advanced Framework Integrations
+
+Take AI-assisted development a step further by automating validation gates and programmatic prompt chaining:
+
+### 🛡️ Automated CI/CD Quality Gate
+Ensure that all pull requests are audited by the QA Agent before merging. The [`ci-integrations/`](ci-integrations/) folder provides:
+- [qa_audit_gate.py](file:///Users/varshad/Developer/Projects/meta-prompts-for-software-delivery/ci-integrations/qa_audit_gate.py): A Python script that retrieves your code diff, reads the project rules (`AGENTS.md` / `VISION_MISSION.md`), and invokes the QA Verification prompt via Claude or GPT API. It exits with code `1` if defects or halting rules are triggered.
+- [github-action-qa-audit.yml](file:///Users/varshad/Developer/Projects/meta-prompts-for-software-delivery/ci-integrations/github-action-qa-audit.yml): A GitHub Actions workflow template to run this check on every Pull Request.
+
+### 🔗 Programmatic Agent Pipeline
+For fully automated feature generation, the [`orchestrations/`](orchestrations/) folder contains [sample_agent_pipeline.py](file:///Users/varshad/Developer/Projects/meta-prompts-for-software-delivery/orchestrations/sample_agent_pipeline.py).
+This script chains the generated prompts sequentially:
+1. Feeds a **Product Idea** to the PM Agent to create a `PRD`.
+2. Feeds the `PRD` to the Architect Agent to create a `TDD`.
+3. Feeds the `TDD` to the Engineer Agent to generate implementation code and test suites.
+4. Feeds the code to the QA Agent to execute the quality gate and output an audit report.
 
 ## Contributing
 We welcome contributions! If you have ideas for improving the meta-prompt, adding support for new AI agents, or enhancing the documentation structure, please submit a pull request.
@@ -136,4 +188,4 @@ We welcome contributions! If you have ideas for improving the meta-prompt, addin
 This project is open-source and available under the [MIT License](LICENSE). You are free to use, modify, and distribute this framework in both open-source and proprietary codebases.
 
 ---
-*Keywords: AI Prompt Engineering, Meta-Prompt, Cursor Prompts, Copilot Prompts, JetBrains AI, AI Coding Assistant, Software Architecture, Agentic Workflows, AI Software Delivery, ChatGPT Coding, LLM Development Framework, AI Engineering Pipeline, Automated Software Design, Context-Aware Prompts, System Architecture Prompting*
+*Keywords: AI Prompt Engineering, Meta-Prompt, Cursor Prompts, Copilot Prompts, Claude Code Rules, Windsurf Rules, JetBrains AI, AI Coding Assistant, Software Architecture, Agentic Workflows, AI Software Delivery, ChatGPT Coding, LLM Development Framework, AI Engineering Pipeline, Automated Software Design, Context-Aware Prompts, System Architecture Prompting, Automated QA Audit, CI/CD AI Quality Gate, Programmatic Agent Chaining, Prompt Orchestration*
